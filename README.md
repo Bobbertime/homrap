@@ -30,7 +30,7 @@ Il file vuoto `.nojekyll` dice a GitHub di pubblicare i file così come sono: la
 Dopo ogni modifica ai file, apri `sw.js` e cambia la riga
 
 ```js
-const VERSIONE = 'homrap-1.0.10';
+const VERSIONE = 'homrap-1.0.12';
 ```
 
 per esempio in `homrap-1.0.6` (e, se vuoi che si veda in fondo al Profilo, anche `VERSIONE` in `js/viste/profilo.js`). Senza questo passaggio i telefoni continuano a usare la copia vecchia. Con la versione nuova, alla riapertura l'app mostra "Nuova versione disponibile" con il pulsante **Ricarica**. Se aggiungi un file nuovo, aggiungilo anche all'elenco `FILE` in `sw.js` (c'è un test che lo controlla).
@@ -251,6 +251,21 @@ Scelte fatte dallo sviluppatore dove il documento di progetto lasciava un margin
 
 - Il campo `video` degli esercizi è vuoto per tutti: non sono stati inventati link. Un link che non è un indirizzo `https` di YouTube viene ignorato.
 - Posizione salvata: ogni pagina aperta riceve un numero nella cronologia del browser. Tornando indietro (freccia dell'app, tasto indietro di Android, gesto di iOS) la pagina riparte da dove era; aprendo una pagina nuova, o andando avanti con il browser, si parte dall'alto. Le frecce "indietro" delle intestazioni tornano davvero indietro nella cronologia quando la pagina precedente è quella attesa; altrimenti aprono la pagina madre dall'alto. Anche "Salva" in una voce del Profilo riporta al Profilo nel punto in cui era (tranne quando la modifica richiede di rivedere il piano). Le posizioni restano in memoria finché l'app è aperta, e sopravvivono a una ricarica.
+
+**Versione 1.0.12**
+
+- *Figure per la coda del riscaldamento.* Dopo la parte fissa, il riscaldamento propone i primi tre esercizi del giorno, nella variante facilitata se c'è. Ho contato quali escono in 4000 piani generati e ho disegnato quelli che mancavano: split squat bulgaro (piede dietro sulla sedia), rematore e squat agli anelli, aperture con elastico, distensioni a terra con manubri, trazioni negative, distensioni con elastico. Ora tutti gli esercizi che l'app propone da sola nel riscaldamento hanno la figura; in tutto le figure sono 50 esercizi su 99.
+- Le distensioni a terra a un braccio usano la stessa figura di quelle a due: il braccio aperto a terra va verso chi guarda e di profilo non si vedrebbe. Le trazioni negative usano le pose delle trazioni con un altro ritmo: salita veloce, discesa costante in 3,5 secondi.
+- Le aperture con elastico sono la seconda figura vista di fronte (`fronte: true`). Di fronte le braccia tese in avanti andrebbero accorciate: partono piegate a rombo, con le mani davanti al petto, e l'elastico tra le mani resta nei testi. Nelle distensioni con elastico l'elastico si vede solo quando si tende, davanti al busto. Anelli e TRX pendono da un aggancio grigio; la cinghia, che si tiene in mano, è arancione.
+- Il 90/90 delle anche ha di nuovo la figura, con le gambe ripiegate a terra: rispetto a quanto scritto nella 1.0.11, la si tiene come promemoria per chi ha già visto l'esercizio.
+- Restano senza figura dieci esercizi che possono finire nel riscaldamento solo se li si sceglie a mano con «⇄» (jumping jack, appeso alla sbarra, trazioni al petto, ginocchia al petto alla sbarra, rematore a un braccio, kettlebell swing, piegamenti sulle push-up bars e agli anelli, good morning con elastico, salto con la corda): sono nell'elenco di `GUIDA-FIGURE.md`.
+- *Quantità sempre dentro la bolla.* La bolla con ripetizioni e kg (`.rip`) poteva restringersi sotto la larghezza del suo testo, che usciva verso l'icona «⇄». Ora non si restringe mai: in una riga stretta va a capo il nome dell'esercizio. L'etichetta FOCUS sta sopra il nome, per lasciargli spazio (anteprima, piano, Oggi). Nella lista grande dell'allenamento con l'orologio la quantità va sotto il nome, su una riga sola, invece di spezzarsi in due o tre righe accanto al nome. Controllato a 390 e 360 px con le quantità più lunghe che l'app scrive (per esempio «15/lato · 18 kg»).
+
+**Versione 1.0.11**
+
+- *Figure del riscaldamento e del defaticamento.* Ora hanno la figura le rotazioni toraciche, il world's greatest stretch e lo step jack, così la parte fissa del riscaldamento ha tutte le figure (con il cat-cow che c'era già) e nel defaticamento manca solo il 90/90. Sono approssimazioni: esercizi che di profilo si capiscono a fatica, disegnati per mostrare il movimento principale dei consigli, mentre il resto (il cambio di lato, la rotazione vera del torace) resta nei testi. Nelle rotazioni toraciche la mano dietro la nuca è coperta dalla testa e a metà strada il braccio si chiude, come un gomito che punta verso chi guarda; nel world's greatest stretch il braccio sale al soffitto passando davanti, come nel plank laterale. In tutto le figure sono 41 esercizi su 99.
+- Lo step jack è la prima figura vista di fronte: il campo `fronte: true` disegna la gamba e il braccio del lato sinistro a colore pieno invece che più chiari, e un test controlla che sia così. È l'unica modifica al motore, ed è documentata in `GUIDA-FIGURE.md`. Rispetto a quanto scritto nella 1.0.7, lo step jack non è più tra gli esercizi senza figura.
+- Il 90/90 delle anche resta senza figura: i suoi due angoli di 90° stanno sul pavimento e, visti di lato, si schiacciano in una linea. Dopo due tentativi sembrava un'altra cosa (seduti sui talloni che si inchinano): meglio nessuna figura che una che confonde.
 
 **Versione 1.0.10**
 

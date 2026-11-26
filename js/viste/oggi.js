@@ -12,7 +12,7 @@ import { fmtVoce, testoMotivo } from './piano.js';
 import { avvisoCarico } from '../analisi.js';
 
 let comunque = '';
-const riga = (x, i) => `<a class="riga" href="#/esercizio/${x.id}" style="text-decoration:none;color:inherit"><span class="tondo ${x.slot === 'focus' ? 'ar' : ''}">${i + 1}</span><span class="cresce" style="font-weight:600">${esc(nomeEsercizio(x.id))}</span>${x.slot === 'focus' ? `<span class="etichetta">${t('comune.focus')}</span>` : ''}<span class="rip">${fmtVoce(x)}</span></a>`;
+const riga = (x, i) => `<a class="riga" href="#/esercizio/${x.id}" style="text-decoration:none;color:inherit"><span class="tondo ${x.slot === 'focus' ? 'ar' : ''}">${i + 1}</span><span class="cresce" style="font-weight:600">${x.slot === 'focus' ? `<span class="etichetta sopra">${t('comune.focus')}</span>` : ''}${esc(nomeEsercizio(x.id))}</span><span class="rip">${fmtVoce(x)}</span></a>`;
 const avviso = (icona, titolo, testo, bottoni = '') => `<div class="card avviso"><span class="tondo">${ico(icona)}</span><div class="col stretti cresce"><h3>${esc(titolo)}</h3><p class="pic sec">${testo}</p>${bottoni ? `<div class="fila avvolgi stretti" style="margin-top:4px">${bottoni}</div>` : ''}</div></div>`;
 export const testoModifica = m => m.a !== m.da ? `${esc(nomeEsercizio(m.da))} → ${esc(nomeEsercizio(m.a))} ${fmtVoce({ id: m.a, q: m.q1, kg: m.kg1 })}`
   : `${esc(nomeEsercizio(m.da))} ${fmtVoce({ id: m.da, q: m.q0, kg: m.kg0 })} → ${fmtVoce({ id: m.a, q: m.q1, kg: m.kg1 })}`;

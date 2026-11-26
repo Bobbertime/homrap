@@ -185,7 +185,7 @@ function vistaAnteprima() {
       ${sf ? '' : `<span class="pill ar">${t('piano.focus', { focus: t('focus.' + A.focus) })}</span>`}<span class="pill">AMRAP ${A.durata}'</span><span class="pill">${tn('oggi.obiettivo', A.obiettivo)}</span>
       ${A.motivo ? `<span class="pill">${t('oggi.motivo.' + A.motivo)}</span>` : ''}</div></div>
     ${sf ? `<div class="seg">${['completa', 'facilitata'].map(v => `<button data-a="variante" data-v="${v}" aria-pressed="${A.variante === v}">${t('all.' + v)}</button>`).join('')}</div><p class="pic sec">${t('all.sfidaTesto')}</p>` : ''}
-    <div class="col stretti">${A.esercizi.map((x, i) => `<button class="riga" data-a="voce" data-n="${i}"><span class="tondo ${x.slot === 'focus' ? 'ar' : ''}">${i + 1}</span><span class="cresce" style="font-weight:600">${esc(nomeEsercizio(x.id))}</span>${x.slot === 'focus' ? `<span class="etichetta">${t('comune.focus')}</span>` : ''}<span class="rip">${fmtVoce(x)}</span>${sf ? '' : `<span class="sec">${ico('scambia', 18)}</span>`}</button>`).join('')}</div>
+    <div class="col stretti">${A.esercizi.map((x, i) => `<button class="riga" data-a="voce" data-n="${i}"><span class="tondo ${x.slot === 'focus' ? 'ar' : ''}">${i + 1}</span><span class="cresce" style="font-weight:600">${x.slot === 'focus' ? `<span class="etichetta sopra">${t('comune.focus')}</span>` : ''}${esc(nomeEsercizio(x.id))}</span><span class="rip">${fmtVoce(x)}</span>${sf ? '' : `<span class="sec">${ico('scambia', 18)}</span>`}</button>`).join('')}</div>
     ${sf ? '' : `<p class="pic sec">${t('all.toccaPerCambiare')}</p>`}
     <div class="col stretti"><h3>${t('all.modalita')}</h3><div class="seg">${['app', 'orologio'].map(m => `<button data-a="modalita" data-v="${m}" aria-pressed="${A.modalita === m}">${t('all.modo.' + m)}</button>`).join('')}</div>
       ${A.modalita === 'orologio' ? `<p class="pic sec">${t('all.modoOrologioTesto')}</p>` : ''}</div>
@@ -246,7 +246,7 @@ function cartaCrono(x) {
   return `<div class="card fila tra crono"><div><div class="pic forte ${fatto ? 'art' : 'sec'}">${fatto ? `${ico('spunta', 14)} ${t('all.cronoFatto')}` : t('all.cronoTitolo')}</div><div class="num ${va ? '' : 'sec'}" id="a-crono">${mmss(Math.ceil(restaCrono()))}</div></div>
     <button class="btn ${va ? '' : 'primario'}" data-a="crono">${va ? ico('ricarica', 18) : icoPlay()}${etichetta}</button></div>`;
 }
-const listaGrande = () => `<div class="col stretti">${A.esercizi.map((x, i) => `<div class="riga alta"><span class="tondo ${x.slot === 'focus' ? 'ar' : ''}">${i + 1}</span><span class="cresce" style="font-size:20px;font-weight:800">${esc(nomeEsercizio(x.id))}</span><span class="num art" style="font-size:34px;font-weight:800;line-height:1">${fmtVoce(x)}</span>${tastoAiuto(x.id)}</div>`).join('')}</div>
+const listaGrande = () => `<div class="col stretti">${A.esercizi.map((x, i) => `<div class="riga alta"><span class="tondo ${x.slot === 'focus' ? 'ar' : ''}">${i + 1}</span><span class="cresce"><span style="display:block;font-size:20px;font-weight:800">${esc(nomeEsercizio(x.id))}</span><span class="num art" style="display:block;font-size:32px;font-weight:800;line-height:1.05;white-space:nowrap;margin-top:2px">${fmtVoce(x)}</span></span>${tastoAiuto(x.id)}</div>`).join('')}</div>
   <div class="card tenue avviso"><span class="tondo">${ico('orologio')}</span><p class="forte">${t('all.premiLap')}</p></div>`;
 function vistaOrologio() {
   return `${testa(`AMRAP ${A.durata}' · ${titolo()}`)}<h1>${t('all.orologioTitolo')}</h1>${listaGrande()}

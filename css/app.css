@@ -68,6 +68,7 @@ svg { flex-shrink: 0; }
 .pill.scura { background: rgba(0, 0, 0, .12); color: var(--su-ar); }
 .pill .num { font-size: 19px; line-height: 1.1; }
 .etichetta { font-size: 11px; font-weight: 800; color: var(--art); letter-spacing: .3px; }
+.etichetta.sopra { display: block; margin-bottom: 1px; }   /* FOCUS sopra il nome dell'esercizio: lascia la larghezza al nome e alla bolla */
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 26px; border-radius: 999px; font-weight: 800; font-size: 16px; background: var(--sup2); color: var(--txt); text-decoration: none; }
 .btn.primario { background: var(--ar); color: var(--su-ar); }
@@ -125,7 +126,7 @@ label.campo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; 
 .settimana .g.oggi { border-color: var(--ar); color: var(--txt); }
 .settimana .g.piano:not(.fatto):not(.oggi) { border-color: var(--lin); }
 .titolone { font-size: 42px; font-weight: 800; letter-spacing: -1px; line-height: 1.05; }
-.rip { min-width: 30px; text-align: center; padding: 4px 12px; border-radius: 999px; background: var(--sup2); font-family: var(--fn); font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rip { min-width: 30px; text-align: center; padding: 4px 12px; border-radius: 999px; background: var(--sup2); font-family: var(--fn); font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }   /* in una riga stretta va a capo il nome, mai la bolla */
 .avviso { display: flex; gap: 12px; align-items: flex-start; }
 .avviso .tondo { background: var(--ars); color: var(--art); }
 

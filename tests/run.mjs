@@ -578,6 +578,10 @@ prova('il disegno: animato o fermo, con il testo per lo screen reader e senza ni
     const alto = +vivo.match(/viewBox="0 0 (\d+) (\d+)"/)[2]; vero(alto >= 30 && alto <= 180, id + ': altezza ' + alto);
   }
   vero(F.svgFigura('burpees_senza_salto').includes('f-dietro') && !F.svgFigura('squat').includes('f-dietro'), 'la seconda gamba si disegna solo dove serve');
+  // visto di fronte (fronte: true) i due lati hanno lo stesso colore: niente f-dietro, né animato né fermo
+  const diFronte = F.ELENCO_FIGURE.filter(id => F.figura(id).fronte);
+  vero(diFronte.includes('step_jack'), 'lo step jack è visto di fronte');
+  for (const id of diFronte) for (const s of [F.svgFigura(id), F.svgFigura(id, { fermo: true })]) vero(!s.includes('f-dietro'), id + ': visto di fronte non deve avere f-dietro');
   vero(F.svgFigura('squat_sedia').includes('f-mobile') && F.svgFigura('goblet_squat').includes('f-peso') && F.svgFigura('trazioni').includes('f-attrezzo'), 'attrezzi di scena e peso in mano');
   vero(F.svgFigura('rematore_elastico').includes('f-filo') && F.svgFigura('rematore_elastico', { fermo: true }).includes('f-filo'), 'elastico disegnato');
   // la schiena si incurva solo dove serve: nel cat-cow il punto a metà del busto esce dalla linea anca-spalla

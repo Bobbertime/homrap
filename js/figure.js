@@ -207,6 +207,10 @@ function trazioni() {
     passi: [{ a: 'su', t: 1.1 }, { a: 'su', t: 0.25 }, { a: 'appeso', t: 1.2 }, { a: 'appeso', t: 0.5 }] };
 }
 
+function trazioniNegative() {   // stesse pose delle trazioni: si arriva in alto con un saltello, poi si scende il più lentamente possibile fino a braccia tese
+  return { ...trazioni(), inizio: 'appeso', ferma: 'su', passi: [{ a: 'su', t: 0.7, e: 'o' }, { a: 'su', t: 0.5 }, { a: 'appeso', t: 3.5, e: 'l' }, { a: 'appeso', t: 0.5 }] };
+}
+
 // ── Varianti dello squat
 function squatSedia() {   // ci si siede indietro fino a sfiorare la sedia
   const F = squat(), anca = giunti(F.pose.giu).anca;
@@ -265,6 +269,26 @@ function affondiSaltati() {
   const volo = posa('anca', [0, 46], { busto: 89, collo: 88, piede: -35, tibia: 36, coscia: 129, piede2: -35, tibia2: 36, coscia2: 129, braccio: -90, avambraccio: -60 });
   return { r: 'anca', inizio: 'a', ferma: 'a', dueGambe: true, pose: { a, b, volo },
     passi: [{ a: 'volo', t: 0.24, e: 'o' }, { a: 'b', t: 0.24, e: 'i' }, { a: 'b', t: 0.28 }, { a: 'volo', t: 0.24, e: 'o' }, { a: 'a', t: 0.24, e: 'i' }, { a: 'a', t: 0.28 }] };
+}
+function bulgaro() {   // split squat bulgaro: piede dietro sulla sedia, il bacino scende in verticale sulla gamba davanti
+  const seduta = 29.5, dietro = [-46, seduta];   // collo del piede dietro appoggiato sulla seduta, punta verso lo schienale
+  const crea = (anca, busto) => verso(verso(posa('anca', anca, { busto, collo: busto - 2, braccio: -88, avambraccio: -80,
+    piede2: 0, tibia2: 90, coscia2: 90, piede: 185, tibia: -30, coscia: 60 }), 'caviglia2', [0, 0]), 'caviglia', dietro);
+  const su = crea([-12, 50], 86), giu = crea([-12, 24], 80);   // giù: coscia davanti parallela, ginocchio dietro vicino a terra
+  const passo = { r: 'caviglia2', fissa: ['caviglia'] };
+  return { r: 'caviglia2', inizio: 'su', ferma: 'giu', dueGambe: true, fermi: ['caviglia2', 'caviglia', 'punta'], attrezzi: [sedia(dietro[0] + 6, dietro[0] - 16, seduta, seduta + 30)], pose: { su, giu },
+    passi: [{ a: 'giu', t: 1, ...passo }, { a: 'giu', t: 0.2 }, { a: 'su', t: 0.9, ...passo }, { a: 'su', t: 0.4 }] };
+}
+function worldsGreatest() {   // affondo lungo, mani a terra accanto al piede davanti: il gomito vicino scende verso la caviglia, poi il braccio ruota verso il soffitto
+  const dietro = [-62, ALT_CAVIGLIA], mani = [17, 0];
+  const gambe = { piede: 0, tibia: 60, coscia: 175, piede2: SULLE_PUNTE, tibia2: 18, coscia2: 18 };   // gamba vicina davanti, quella lontana dietro quasi tesa, ginocchio staccato
+  const crea = a => verso(verso(posa('caviglia', [0, 0], { ...gambe, ...a }), 'caviglia2', dietro), 'mano2', mani);   // piedi e mano lontana sempre negli stessi punti
+  const base = verso(crea({ busto: 15, collo: 0, braccio: -90, avambraccio: -90 }), 'mano', mani);   // braccia quasi tese
+  const gomito = crea({ busto: -2, collo: -20, braccio: -138, avambraccio: -45 });   // petto basso, gomito verso la caviglia
+  const alto = crea({ busto: 15, collo: 30, braccio: 100, avambraccio: 100 });         // braccio al soffitto, lo sguardo lo segue
+  const passo = { fissa: ['mano2'] };
+  return { r: 'caviglia', inizio: 'base', ferma: 'alto', dueGambe: true, dueBraccia: true, fermi: ['caviglia', 'caviglia2', 'mano2'], pose: { base, gomito, alto },
+    passi: [{ a: 'gomito', t: 1, ...passo }, { a: 'gomito', t: 0.3 }, { a: 'alto', t: 1.1, ...passo }, { a: 'alto', t: 0.8 }, { a: 'base', t: 1, ...passo }, { a: 'base', t: 0.3 }] };
 }
 
 // ── Piegamenti con le mani o i piedi rialzati, al muro, a V rovesciata
@@ -340,6 +364,15 @@ function catCow() {
     },
     passi: [{ a: 'mucca', t: 1.4 }, { a: 'mucca', t: 0.5 }, { a: 'gatto', t: 1.4 }, { a: 'gatto', t: 0.5 }] };
 }
+function rotazioniToraciche() {   // mano vicina dietro la nuca (la copre la testa): il gomito sale al soffitto, poi scende sotto il petto verso il braccio a terra
+  // avambraccio della posa bassa scritto oltre −180: a metà strada il braccio si chiude invece di allungarsi, e la mano resta vicina alla testa
+  const base = { ...ZAMPE, braccio2: -90, avambraccio2: -90 };   // il braccio lontano resta a terra
+  const nuca = (P, lati) => verso(P, 'mano', giunti(P).testa, lati);
+  const su = nuca(posa('ginocchio', [0, 0], { ...base, collo: 40, braccio: 100, avambraccio: -30 }), { mano: 1 });   // gomito al soffitto, lo sguardo lo segue
+  const giu = nuca(posa('ginocchio', [0, 0], { ...base, collo: -35, braccio: -100, avambraccio: -322 }));            // gomito sotto il petto, testa bassa
+  return { r: 'ginocchio', inizio: 'giu', ferma: 'su', dueBraccia: true, braccioDietro: true, fermi: ['ginocchio', 'anca', 'mano2'], pose: { su, giu },
+    passi: [{ a: 'su', t: 1.3 }, { a: 'su', t: 0.4 }, { a: 'giu', t: 1.3 }, { a: 'giu', t: 0.4 }] };
+}
 
 // ── Plank in movimento
 function plankLaterale() {   // visto di fronte: avambraccio a terra, l'altro braccio verso il soffitto
@@ -371,6 +404,67 @@ function mountainClimber() {   // bacino un po' più alto del plank, così il gi
     passi: [{ a: 'b', t: 0.4, ...passo }, { a: 'b', t: 0.1 }, { a: 'a', t: 0.4, ...passo }, { a: 'a', t: 0.1 }] };
 }
 
+const aggancio = p => ({ classe: MOBILE, linee: [[[p[0] - 12, p[1] + 3], [p[0] + 12, p[1] + 3]]] });   // dove sono appesi anelli o TRX: un tratto grigio, come i mobili
+function rematoreAnelli() {   // anelli o TRX: corpo teso inclinato indietro sui talloni, mani ferme sulle maniglie; il petto sale verso le mani
+  const corpo = g => ({ ...teso(180 - g), piede: 85 - g, collo: 172 - g });   // g: inclinazione da terra; piede a squadra con la tibia, sul tallone
+  const giu = posa('caviglia', [0, 0], { ...corpo(33), braccio: 34, avambraccio: 34 }), mano = giunti(giu).mano;   // braccia tese lungo la cinghia
+  const su = verso(posa('caviglia', [0, 0], { ...corpo(50), braccio: -70, avambraccio: 70 }), 'mano', mano);       // mani al petto, gomiti dietro il busto
+  const ancora = [mano[0] + 70 * Math.cos(34 * RAD), mano[1] + 70 * Math.sin(34 * RAD)];                            // la cinghia continua la linea delle braccia tese
+  return { r: 'caviglia', inizio: 'giu', ferma: 'su', fili: [{ da: ancora, a: 'mano' }], attrezzi: [aggancio(ancora)], fermi: ['caviglia', 'mano'], pose: { giu, su },
+    passi: [{ a: 'su', t: 0.9, fissa: ['mano'] }, { a: 'su', t: 0.3 }, { a: 'giu', t: 1, fissa: ['mano'] }, { a: 'giu', t: 0.3 }] };
+}
+
+function squatAnelli() {   // squat assistito agli anelli: gli anelli pendono fermi davanti e le mani restano lì; si scende in squat profondo con il busto dritto
+  const anello = [20, 66], ancora = [20, 122];   // a portata di braccio per tutto il ciclo, anche quando i fianchi vanno indietro
+  const su = verso(posa('caviglia', [0, 0], { ...IN_PIEDI, braccio: -40, avambraccio: -40 }), 'mano', anello);   // braccia quasi tese verso gli anelli
+  const giu = verso(posa('caviglia', [0, 0], { piede: 0, tibia: 60, coscia: 195, busto: 75, collo: 62, braccio: 30, avambraccio: 30 }), 'mano', anello);   // anca sotto il ginocchio
+  return { r: 'caviglia', inizio: 'su', ferma: 'giu', braccioDietro: true, fili: [{ da: ancora, a: 'mano' }], attrezzi: [aggancio(ancora)], fermi: ['caviglia', 'punta', 'mano'], pose: { su, giu },   // in basso il braccio sale dietro la testa
+    passi: [{ a: 'giu', t: 1, fissa: ['mano'] }, { a: 'giu', t: 0.2 }, { a: 'su', t: 0.9, fissa: ['mano'] }, { a: 'su', t: 0.4 }] };
+}
+
+// ── Visto di fronte (fronte: true): x va da sinistra a destra di chi guarda, la gamba e il braccio con il 2 sono a sinistra
+const PIEDE_FUORI = -40, ALT_FRONTE = OSSA.piede * Math.sin(-PIEDE_FUORI * RAD);   // piedi visti di fronte: corti, rivolti in fuori
+function stepJack() {   // passo di lato mentre le braccia salgono sopra la testa, ritorno al centro, poi l'altra gamba: un piede resta sempre a terra
+  const giu = { braccio: -50, avambraccio: -70, braccio2: -130, avambraccio2: -110 };   // lungo i fianchi, un po' staccate dal busto
+  const su = { braccio: 40, avambraccio: 75, braccio2: -220, avambraccio2: -255 };      // mani sopra la testa, gomiti in fuori perché la testa resti visibile (−220 = 140: il braccio sinistro sale dal suo lato)
+  const fuori = Object.fromEntries(Object.keys(giu).map(k => [k, (giu[k] + su[k]) / 2]));   // a metà strada
+  const crea = (anca, dx, sx, braccia) => {   // anca, caviglia destra, caviglia sinistra: le ginocchia si piegano verso l'esterno
+    const P = posa('anca', anca, { busto: 90, collo: 90, piede: PIEDE_FUORI, piede2: 180 - PIEDE_FUORI, tibia: 90, coscia: 90, ...braccia });
+    return verso(verso(P, 'caviglia', dx), 'caviglia2', sx, { caviglia: -1 });
+  };
+  const a = ALT_FRONTE, alza = a + 7;
+  const pose = {
+    centro: crea([0, 57.2], [6, a], [-6, a], giu),
+    alzaD: crea([5, 56], [17, alza], [-6, a], fuori), apertaD: crea([12, 54.3], [30, a], [-6, a], su),
+    alzaS: crea([-5, 56], [6, a], [-17, alza], fuori), apertaS: crea([-12, 54.3], [6, a], [-30, a], su),
+  };
+  const lato = (r, alzata, aperta) => [{ a: alzata, t: 0.2, e: 'i', r }, { a: aperta, t: 0.2, e: 'o', r }, { a: aperta, t: 0.1 },
+    { a: alzata, t: 0.2, e: 'i', r }, { a: 'centro', t: 0.2, e: 'o', r }, { a: 'centro', t: 0.1 }];   // r: il piede che resta a terra
+  return { r: 'anca', inizio: 'centro', ferma: 'apertaD', fronte: true, dueGambe: true, dueBraccia: true, braccioDietro: true, pose,
+    passi: [...lato('caviglia2', 'alzaD', 'apertaD'), ...lato('caviglia', 'alzaS', 'apertaS')] };
+}
+
+// ── Seduti a terra (testa a destra)
+function novantaNovanta() {   // 90/90 delle anche: seduto, busto dritto che si inclina in avanti sulla gamba davanti e torna su
+  // di profilo la tibia davanti e la coscia dietro vanno verso chi guarda: qui sono ripiegate sull'altro osso, così di ogni gamba si vede un tratto a terra.
+  // È un promemoria per chi ha già visto l'esercizio: il cambio di lato delle ginocchia resta nei testi.
+  const g = Math.asin(1.45 / OSSA.coscia) / RAD;   // bacino a 1,5, ginocchia appena sopra il pavimento (a 0 esatto un arrotondamento le manderebbe sotto e la gamba si ribalterebbe)
+  const gambe = { coscia: 180 - g, tibia: 0, piede: 0, coscia2: g, tibia2: 180, piede2: 180 };
+  const su = posa('anca', [0, 1.5], { ...gambe, busto: 90, collo: 88, braccio: -95, avambraccio: -80 });
+  const avanti = verso(posa('anca', [0, 1.5], { ...gambe, busto: 45, collo: 50, braccio: -60, avambraccio: -60 }), 'mano', [44, 2]);   // busto dritto, mani avanti a terra
+  return { r: 'anca', inizio: 'su', ferma: 'avanti', dueGambe: true, fermi: ['anca', 'ginocchio', 'ginocchio2'], pose: { su, avanti },
+    passi: [{ a: 'avanti', t: 1.4 }, { a: 'avanti', t: 0.6 }, { a: 'su', t: 1.4 }, { a: 'su', t: 0.5 }] };
+}
+function pullApart() {   // aperture con elastico, visto di fronte: le mani partono unite davanti al petto e si aprono fino a braccia tese a T
+  // di fronte le braccia tese in avanti andrebbero accorciate: qui partono piegate a rombo, con le mani davanti al petto (l'elastico tra le mani resta nei testi)
+  const gambe = P => verso(verso(P, 'caviglia', [6, ALT_FRONTE]), 'caviglia2', [-6, ALT_FRONTE], { caviglia: -1 });   // in piedi come nello step jack
+  const crea = braccia => gambe(posa('anca', [0, 57.2], { busto: 90, collo: 90, piede: PIEDE_FUORI, piede2: 180 - PIEDE_FUORI, tibia: 90, coscia: 90, ...braccia }));
+  const chiuso = crea({ braccio: -10, avambraccio: -165, braccio2: -170, avambraccio2: -15 });   // gomiti un po' in fuori, mani unite davanti al petto
+  const aperto = crea({ braccio: -3, avambraccio: -3, braccio2: -177, avambraccio2: -177 });     // braccia tese a T
+  return { r: 'anca', inizio: 'chiuso', ferma: 'aperto', fronte: true, dueGambe: true, dueBraccia: true, braccioDietro: true, fermi: ['caviglia', 'caviglia2', 'anca', 'spalla'], pose: { chiuso, aperto },
+    passi: [{ a: 'aperto', t: 0.8 }, { a: 'aperto', t: 0.4 }, { a: 'chiuso', t: 1 }, { a: 'chiuso', t: 0.3 }] };
+}
+
 // ── A pancia in su: la testa è a sinistra (così ginocchia e gomiti si piegano dal lato giusto)
 const SUPINO = { busto: 180, collo: 166, braccio: 0, avambraccio: 0, coscia: 182, tibia: 182, piede: 70 };
 // Ponte glutei e hip thrust: spalle ferme (a terra o su un rialzo), piedi fermi, sale il bacino.
@@ -387,6 +481,13 @@ function ponte({ rialzo = 0, unaGamba = false } = {}) {
   const passo = { r: 'spalla', fissa: unaGamba ? ['caviglia2'] : ['caviglia', 'caviglia2'] };
   return { r: 'spalla', inizio: 'giu', ferma: 'su', dueGambe: unaGamba, attrezzi: rialzo ? [cassa(-34, 5, rialzo + 1.5 + 0.5)] : [], fermi: ['spalla', 'caviglia2'], pose: { giu: crea(gGiu), su: crea(gSu) },
     passi: [{ a: 'su', t: 0.8, ...passo }, { a: 'su', t: 0.5 }, { a: 'giu', t: 0.8, ...passo }, { a: 'giu', t: 0.3 }] };
+}
+function distensioniTerra() {   // a terra con i manubri: ginocchia piegate, il gomito tocca terra verso il fianco e il manubrio sale sopra il petto
+  const crea = (braccio, avambraccio) => verso(posa('spalla', [0, 1.5], { busto: 180, collo: 166, braccio, avambraccio, piede: 0, tibia: 90, coscia: 200 }), 'caviglia', [43, 0]);
+  const su = crea(75, 75);                                        // braccio teso sopra il petto
+  const giu = crea(-Math.asin(1.5 / OSSA.braccio) / RAD, 90);     // gomito a terra, avambraccio verticale
+  return { r: 'spalla', inizio: 'su', ferma: 'giu', inMano: 'peso', fermi: ['spalla', 'anca', 'caviglia'], pose: { su, giu },
+    passi: [{ a: 'giu', t: 1.2 }, { a: 'giu', t: 0.3 }, { a: 'su', t: 0.9 }, { a: 'su', t: 0.4 }] };
 }
 function hollowHold() {
   return { r: 'anca', inizio: 'giu', ferma: 'tenuta', braccioDietro: true, fermi: ['anca'],
@@ -422,6 +523,14 @@ function rematoreElastico() {   // elastico fissato davanti, all'altezza del pet
     },
     passi: [{ a: 'tirato', t: 0.8 }, { a: 'tirato', t: 0.4 }, { a: 'avanti', t: 1 }, { a: 'avanti', t: 0.3 }] };
 }
+function distensioniElastico() {   // elastico dietro la schiena all'altezza delle scapole, un capo per mano: le mani partono ai lati del petto e spingono in avanti
+  const corpo = { piede: 0, tibia: 90, coscia: 90, busto: 90, collo: 88 }, schiena = [-4, 63];   // l'elastico gira dietro la schiena: parte dentro la sagoma del busto e si vede solo quando si tende
+  const petto = verso(posa('caviglia', [0, 0], { ...corpo, braccio: -140, avambraccio: 10 }), 'mano', [9, 78]);   // mani ai lati del petto, gomiti dietro
+  const tese = verso(posa('caviglia', [0, 0], { ...corpo, braccio: -10, avambraccio: -10 }), 'mano', [33, 80]);   // braccia tese in avanti
+  const passo = { fissa: ['mano'] };   // la mano va dritta in avanti e torna, il gomito segue
+  return { r: 'caviglia', inizio: 'petto', ferma: 'tese', fili: [{ da: schiena, a: 'mano' }], fermi: ['caviglia', 'anca', 'spalla'], pose: { petto, tese },
+    passi: [{ a: 'tese', t: 0.8, ...passo }, { a: 'tese', t: 0.3 }, { a: 'petto', t: 1.1, ...passo }, { a: 'petto', t: 0.3 }] };
+}
 function rematoreTavolo() {   // sotto un tavolo: talloni a terra, corpo teso, il petto sale verso il bordo
   const tallone = [60, 0], corpo = g => ({ piede: 80, ...teso(180 - g), collo: 180 - g + 24 }), gA = Math.asin(32 / CORPO) / RAD, gB = Math.asin(48 / CORPO) / RAD, lati = { mano: 1 };
   const giu = posa('caviglia', tallone, { ...corpo(gA), braccio: 90, avambraccio: 90 }), mano = giunti(giu).mano;
@@ -442,6 +551,10 @@ const COSTRUTTORI = {
   plank_laterale: plankLaterale, plank_tocco_spalle: plankToccoSpalle, mountain_climber: mountainClimber,
   chin_up: trazioni, affondi_pesi: () => ({ ...affondiAvanti(), inMano: 'peso' }),
   ponte_glutei: () => ponte(), ponte_una_gamba: () => ponte({ unaGamba: true }), hip_thrust: () => ponte({ rialzo: 24 }), hip_thrust_una_gamba: () => ponte({ rialzo: 24, unaGamba: true }),
+  rotazioni_toraciche: rotazioniToraciche, worlds_greatest: worldsGreatest, step_jack: stepJack,
+  bulgaro, novanta_novanta: novantaNovanta, rematore_anelli: rematoreAnelli,
+  pull_apart_elastico: pullApart, distensioni_terra: distensioniTerra, distensioni_terra_un_braccio: distensioniTerra, squat_anelli: squatAnelli, trazioni_negative: trazioniNegative,
+  distensioni_elastico: distensioniElastico,
 };
 // Variante facilitata delle prove del test → figura da mostrare.
 export const FIGURA_FACILITATA = { piegamenti: 'piegamenti_ginocchia', burpees: 'burpees_senza_salto' };
@@ -493,7 +606,8 @@ export function svgFigura(id, { fermo = false, etichetta = '' } = {}) {
     const testa = `<circle class="f-testa" r="${TESTA}" cx="${X(J0.testa)}" cy="${Y(J0.testa)}">${a('cx', J => X(J.testa))}${a('cy', J => Y(J.testa))}</circle>`;
     const braccio = pezzo('braccio', 'f-alone', TRATTO + 5) + pezzo('braccio', 'f-o', TRATTO) + peso;
     // di solito il braccio passa davanti; con le braccia tese oltre la testa (superman) la coprirebbe, e allora passa dietro
-    return (F.dueBraccia ? pezzo('braccio2', 'f-o f-dietro', TRATTO) : '') + (F.dueGambe ? pezzo('gamba2', 'f-o f-dietro', TRATTO) : '') + pezzo('gamba', 'f-o', TRATTO) + tronco
+    const lontano = F.fronte ? 'f-o' : 'f-o f-dietro';   // visto di fronte (step jack) i due lati sono alla stessa distanza: stesso colore
+    return (F.dueBraccia ? pezzo('braccio2', lontano, TRATTO) : '') + (F.dueGambe ? pezzo('gamba2', lontano, TRATTO) : '') + pezzo('gamba', 'f-o', TRATTO) + tronco
       + (F.braccioDietro ? braccio + testa : testa + braccio);
   };
   const attrezzi = (F.attrezzi || []).map(x => `<path class="${x.classe}" d="${x.linee.map(l => 'M' + l.map(P).join('L')).join('')}"/>`).join('');
